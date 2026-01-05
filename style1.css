@@ -1,0 +1,452 @@
+/* ================= BODY & GLOBAL ================= */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Outfit', sans-serif;
+}
+
+html {
+    scroll-behavior: smooth;
+    overflow-x: hidden;
+}
+section{
+  /*min-height: 100vh;*/
+  height: auto;
+  padding: 80px 0;
+  
+}
+
+body {
+    background: black;
+    background: radial-gradient(circle at center, #1a1a2e 0%, #000 100%);
+    color: #e0e0e0;
+    overflow-x: hidden;
+}
+
+/* ================= UTILITIES ================= */
+.gradient-text {
+    background: linear-gradient(135deg, #00c6ff, #0072ff);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+.text-light-50 {
+    color: rgba(255, 255, 255, 0.7);
+}
+
+.section-padding {
+    padding: 100px 0;
+}
+
+.letter-spacing {
+    letter-spacing: 2px;
+    font-size: 0.9rem;
+}
+
+/* ================= BACKGROUND ANIMATION ================= */
+@keyframes gradientMove {
+    0% {
+        background-position: 0% 50%;
+    }
+
+    50% {
+        background-position: 100% 50%;
+    }
+
+    100% {
+        background-position: 0% 50%;
+    }
+}
+
+/* ================= NAVBAR ================= */
+.navbar {
+    background: rgba(0, 0, 0, 0.7);
+    backdrop-filter: blur(15px);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+    padding: 15px 0;
+    transition: 0.3s;
+}
+
+.navbar-brand {
+    font-weight: 700;
+}
+
+.nav-link {
+    color: #e0e0e0 !important;
+    font-weight: 400;
+    margin: 0 10px;
+    position: relative;
+    transition: 0.3s;
+}
+
+.nav-link:hover,
+.nav-link.active {
+    color: #fff !important;
+}
+
+.nav-link::after {
+    content: '';
+    position: absolute;
+    width: 0;
+    height: 2px;
+    bottom: 5px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: linear-gradient(90deg, #00c6ff, #0072ff);
+    transition: 0.3s;
+}
+
+.nav-link:hover::after,
+.nav-link.active::after {
+    width: 100%;
+}
+
+.custom-btn {
+    background: linear-gradient(135deg, #00c6ff, #0072ff);
+    border: none;
+    color: #fff;
+    transition: 0.3s ease;
+    border-radius: 50px;
+    padding: 10px 25px;
+}
+
+.custom-btn:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 5px 15px rgba(0, 198, 255, 0.4);
+    color: #fff;
+}
+
+.btn-outline-light.custom-btn {
+    background: transparent;
+    border: 2px solid rgba(255, 255, 255, 0.2);
+    box-shadow: none;
+}
+
+.btn-outline-light.custom-btn:hover {
+    border-color: #fff;
+    background: rgba(255, 255, 255, 0.1);
+}
+
+/* ================= HERO SECTION ================= */
+.hero-section {
+    min-height: 100vh;
+    padding-top: 80px;
+    position: relative;
+    overflow: hidden;
+}
+
+.hero-img-wrapper {
+    position: relative;
+    z-index: 1;
+}
+
+.hero-img {
+    border-radius: 50%;
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+    border: 5px solid rgba(255, 255, 255, 0.05);
+    transition: transform 0.5s;
+}
+
+.hero-img:hover {
+    transform: scale(1.02);
+}
+
+/* ================= CARDS & BOXES ================= */
+.about-card,
+.hobby-card,
+.edu-card,
+.contact-info-wrapper,
+.contact-form-box,
+.skill-box {
+
+    background: rgba(255, 255, 255, 0.03);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    border-radius: 20px;
+    transition: transform 0.3s, box-shadow 0.3s;
+}
+.edu-card{
+    min-height: 400px;
+    display: flex;
+    justify-content: center;
+    flex-direction: column;
+    align-items: center;
+}
+
+.about-card:hover,
+.hobby-card:hover,
+.edu-card:hover,
+.contact-info-wrapper:hover,
+.skill-box:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+    border-color: rgba(255, 255, 255, 0.1);
+}
+
+.active-edu {
+    border-color: #0072ff;
+    box-shadow: 0 0 20px rgba(0, 114, 255, 0.2);
+}
+
+/* ================= HOBBIES ================= */
+.hobby-img {
+    height: 280px;
+    overflow: hidden;
+    position: relative;
+}
+
+.hobby-img img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.5s;
+}
+
+.hobby-card:hover .hobby-img img {
+    transform: scale(1.1);
+}
+
+.overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: linear-gradient(to top, rgba(0, 0, 0, 0.8), transparent);
+}
+
+/* ================= SKILLS ================= */
+.progress {
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 50px;
+    overflow: hidden;
+}
+
+.gradient-bar {
+    background: linear-gradient(90deg, #00c6ff, #0072ff);
+}
+
+/* ================= CONTACT ================= */
+.form-control {
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    color: #fff;
+    border-radius: 10px;
+}
+
+.form-control:focus {
+    background: rgba(255, 255, 255, 0.1);
+    border-color: #00c6ff;
+    color: #fff;
+    box-shadow: none;
+}
+
+.icon-box-circle {
+    width: 50px;
+    height: 50px;
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #00c6ff;
+    font-size: 1.2rem;
+}
+
+.icon-box-sm {
+    width: 40px;
+    height: 40px;
+    border-radius: 10px;
+    background: rgba(255, 255, 255, 0.05);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #00c6ff;
+}
+
+/* ================= SCROLLBAR ================= */
+::-webkit-scrollbar {
+    width: 10px;
+}
+
+::-webkit-scrollbar-track {
+    background: #000;
+}
+
+::-webkit-scrollbar-thumb {
+    background: #333;
+    border-radius: 5px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: #555;
+}
+
+/* ================= RESPONSIVE ================= */
+@media (max-width: 991px) {
+    .navbar-collapse {
+        background: rgba(0, 0, 0, 0.9);
+        padding: 20px;
+        border-radius: 15px;
+        margin-top: 10px;
+    }
+
+    .hero-img {
+        max-width: 80%;
+        margin-top: 30px;
+    }
+
+    .display-3 {
+        font-size: 2.5rem;
+    }
+
+    .contact-info-wrapper {
+        margin-bottom: 30px;
+    }
+}
+
+@media (max-width: 576px) {
+    .hero-img {
+        max-width: 100%;
+    }
+
+    .section-padding {
+        padding: 60px 0;
+    }
+}
+
+/* ================= ALIASES & COMPATIBILITY ================= */
+/* These classes match the user's original snippets to ensure everything looks correct */
+.btn-custom {
+    background: linear-gradient(135deg, #00c6ff, #0072ff);
+    border: none;
+    color: #fff;
+    transition: 0.3s ease;
+    border-radius: 50px;
+    padding: 10px 25px;
+}
+
+.btn-custom:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 5px 15px rgba(0, 198, 255, 0.4);
+    color: #fff;
+}
+
+.icon-box {
+    width: 50px;
+    height: 50px;
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #00c6ff;
+    font-size: 1.2rem;
+}
+
+.contact-box {
+    background: rgba(255, 255, 255, 0.03);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    border-radius: 20px;
+    padding: 3rem;
+    height: 100%;
+}
+
+/* Skills Section */
+#Skills {
+  border-radius: 12px;
+  margin-top: 40px;
+  color: white;
+}
+
+/* Title */
+.Skills-title {
+  text-align: center;
+  margin-bottom: 30px;
+  font-size: 28px;
+}
+
+/* Skill Item */
+.Skills-item {
+  margin-bottom: 25px;
+}
+
+/* Skill Text */
+.Skills-item p {
+  margin-bottom: 6px;
+  font-size: 16px;
+}
+
+/* Bar Background */
+.bar {
+  width: 90%;
+  height: 10px;
+  background: #444;
+  border-radius: 20px;
+  position: relative;
+  overflow: hidden;
+}
+
+/* Bar Fill */
+.bar::before {
+  content: "";
+  position: absolute;
+  height: 100%;
+  left: 0;
+  top: 0;
+  border-radius: 20px;
+}
+
+/* Individual Skills */
+.skills-title{
+    text-align:center;
+    margin:50px 0;
+    font-size:36px;
+    font-weight:bold;
+}
+
+/* Skill Card */
+.skill-card{
+    background:#0f141c;
+    border-radius:15px;
+    padding:30px;
+    text-align:center;
+    transition:all 0.4s ease;
+    box-shadow:0 0 20px rgba(0,0,0,0.5);
+    height:380px;
+}
+
+/* Hover Effect */
+.skill-card:hover{
+    transform:translateY(-10px) scale(1.05);
+    box-shadow:0 0 25px rgba(255,165,0,0.5);
+}
+
+/* Icon Box */
+.skill-icon{
+    width:120px;
+    height:120px;
+    background:#000;
+    border-radius:20px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    margin:0 auto 20px;
+}
+
+.skill-icon img{
+    width:70px;
+}
+
+.skill-card h4{
+    margin-top:15px;
+    font-weight:600;
+}
+
+.skill-card p{
+    font-size:20px;
+    color:#ccc;
+}
